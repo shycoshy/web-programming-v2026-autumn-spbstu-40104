@@ -189,6 +189,10 @@ form.addEventListener('submit', (event) => {
   if (!name || Number.isNaN(id)) {
     return;
   }
+  if (items.some((item) => item.id === id)) {
+    status.textContent = `Товар с ID ${id} уже существует.`;
+    return;
+  }
   runAction(() => {
     items.push(new ClothingItem(id, name, size));
     form.reset();
